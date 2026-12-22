@@ -28,7 +28,7 @@ pip install -r requirements.txt
 ./run.sh
 ```
 
-Then open <http://127.0.0.1:5000>, paste a video URL, pick a format and click Download.
+Then open <http://127.0.0.1:5000> and paste a video link anywhere on the page. It looks the link up, shows what each size weighs, and starts when you click one. The title fills in as the file downloads.
 
 `run.sh` activates the virtual environment and starts `app.py`. Stop it with Ctrl+C.
 
@@ -43,14 +43,30 @@ Then open <http://127.0.0.1:5000>, paste a video URL, pick a format and click Do
 | `720p`      | MP4, up to 720p                 |
 | `mp3`       | Audio only, MP3 320 kbps        |
 
-Any other value is rejected with HTTP 400.
+Any other value is rejected with HTTP 400. When two choices would fetch the very same file, the page shows only the first.
+
+## Stopping and recovering
+
+- **Stop** keeps what has downloaded. **Carry on** picks up from there, for up to an hour.
+- If the connection drops, the part you have is kept and the page carries on when you are back online.
+- If the app itself is closed, the page waits and looks the link up again once `./run.sh` is running.
+- **Save it again** sends the same file to your browser again, for 10 minutes after the first time.
 
 ## Notes
 
-- Files are written to `downloads/` while a request is processed and are deleted once they have been sent to your browser.
-- Errors are logged in the terminal running the app; the browser only sees a generic message.
+- Files are written to `downloads/` and deleted 10 minutes after they reach your browser, when you move on to another link, or when the app stops. Downloads nobody collects are deleted after an hour.
+- Full errors are logged in the terminal running the app; the browser is told which kind of problem it was.
 - Only http(s) URLs are accepted, requests must be addressed to `127.0.0.1` or `localhost`, and at most 2 downloads run at once.
 - `requirements.txt` installs `yt-dlp[default]`, which includes `certifi`. This matters for the python.org build of Python, which ships without a CA bundle and otherwise fails every HTTPS request with `CERTIFICATE_VERIFY_FAILED`.
 - yt-dlp may warn that no JavaScript runtime was found. YouTube works without one, but some formats can be missing. `brew install deno` removes the warning.
 - yt-dlp breaks when sites change. If downloads start failing, upgrade it: `source venv/bin/activate && pip install -U yt-dlp`, then update the pin in `requirements.txt`.
+- The typeface, [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), is bundled in `static/fonts` (SIL Open Font License), so the page loads nothing from the internet.
 - Only download content you have the right to download.
+
+## Tests
+
+```bash
+python -m unittest discover tests
+```
+
+They use a stand-in for yt-dlp, so they need no network.

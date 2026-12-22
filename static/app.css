@@ -1,0 +1,165 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #101114;
+  --soft: #3b3e45;
+  --quiet: #5f636b;
+  --unfilled: #8f939c;
+  --line: #e3e4e7;
+  --button: #ececee;
+  --accent: #1746ff;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101114;
+    --ink: #f4f4f6;
+    --soft: #c9cbd1;
+    --quiet: #9a9ea7;
+    --unfilled: #62666f;
+    --line: #2b2d33;
+    --button: #26282e;
+    --accent: #7f9aff;
+    --on-accent: #0b0d14;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(20px, 5vw, 72px) 40px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.45 "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+}
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.name { font-weight: 700; }
+.quiet { color: var(--quiet); }
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 36px);
+  padding-block: 40px;
+}
+
+#hint { display: block; margin-bottom: 10px; color: var(--quiet); }
+#url {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--accent);
+  font: 700 24px/1.2 "Schibsted Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+#url::placeholder { color: var(--unfilled); opacity: 1; }
+#url:focus { outline: none; }
+[data-state="empty"] #url { font-size: clamp(46px, 10vw, 132px); }
+/* Once a download is under way the link has done its job: only the status line stays. */
+[data-frame="title"] #url { display: none; }
+[data-frame="title"] #hint { margin: 0; }
+/* Anchored to the top so the title never moves between working, stopped, failed and saved. */
+main[data-frame="title"] { justify-content: flex-start; padding-top: clamp(28px, 9vh, 96px); }
+
+h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+[data-frame="title"] h1 {
+  font-size: clamp(46px, 11.2vw, 146px);
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+[data-frame="title"] h1[data-length="medium"] { font-size: clamp(38px, 7.6vw, 98px); letter-spacing: -0.045em; }
+[data-frame="title"] h1[data-length="long"] { font-size: clamp(30px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.035em; }
+h1 .off { color: var(--unfilled); }
+h1 .on { color: var(--accent); }
+
+#say { margin: 0; max-width: 600px; color: var(--soft); font-size: 20px; }
+#say code { padding: 2px 7px; border-radius: 6px; background: var(--button); font: 0.86em ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+
+.size {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.size .what { flex: none; width: clamp(104px, 14vw, 180px); font-size: 19px; font-weight: 700; line-height: 1.2; }
+.size small { display: block; color: var(--quiet); font-size: 15px; font-weight: 400; }
+.size .track { flex: 1; min-width: 0; }
+.size .bar { display: block; height: 30px; min-width: 3px; background: currentColor; }
+.size .weight { flex: none; font-size: clamp(22px, 3vw, 38px); font-weight: 700; letter-spacing: -0.03em; }
+.size .weight.unknown { color: var(--quiet); font-size: 17px; font-weight: 400; letter-spacing: 0; }
+.size:hover, .size:focus-visible { color: var(--accent); }
+
+#foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+#facts { display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 5vw, 72px); margin: 0; }
+#facts:empty { display: none; }
+#facts div { display: flex; flex-direction: column-reverse; }
+#facts dt { color: var(--quiet); font-variant-numeric: tabular-nums; }
+#facts dd { margin: 0; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+#actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#actions button {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--ink);
+  font: 700 18px "Schibsted Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+}
+#actions button.main { background: var(--accent); color: var(--on-accent); }
+#actions button:disabled { color: var(--quiet); cursor: default; }
+#actions button:focus-visible, .size:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+#history h2 { margin: 0 0 6px; color: var(--quiet); font-size: 16px; font-weight: 400; }
+#history ul { margin: 0; padding: 0; list-style: none; }
+#history li { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+#history li span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#history li span:last-child { flex: none; font-weight: 700; }
+
+@media (max-width: 480px) {
+  .size { gap: 12px; }
+  .size .what { width: 92px; font-size: 17px; }
+}

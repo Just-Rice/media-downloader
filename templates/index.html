@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Paste</title>
+<link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+<link rel="preload" href="{{ url_for('static', filename='fonts/schibsted-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header>
+  <span class="name">Paste</span>
+  <span class="quiet">Runs only on this computer</span>
+</header>
+
+<!-- Every state uses this one frame, in this order: what is happening, the big
+     line, the explanation, then facts on the left and actions on the right. -->
+<main id="main" data-state="empty">
+  <form id="form" novalidate>
+    <label for="url" id="hint" aria-live="polite">Video or audio, from almost any site</label>
+    <input id="url" type="text" inputmode="url" placeholder="Paste a link" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  </form>
+  <h1 id="title" hidden></h1>
+  <div id="progress" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" hidden></div>
+  <p id="say" aria-live="polite" hidden></p>
+  <div id="sizes" role="group" aria-label="Pick a size to download" hidden></div>
+  <div id="foot" hidden>
+    <dl id="facts"></dl>
+    <div id="actions"></div>
+  </div>
+</main>
+
+<section id="history" hidden>
+  <h2>Saved this session</h2>
+  <ul id="historyList"></ul>
+</section>
+
+<noscript><p>This page needs JavaScript to download anything.</p></noscript>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
